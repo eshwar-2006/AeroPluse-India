@@ -254,7 +254,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <span className="text-xs font-medium text-white truncate">
                 {currentUser?.name || 'Kathroth Eeshwar'}
               </span>
-              <span className="text-[10px] text-slate-400 truncate">Admin</span>
+              <span className="text-[10px] text-slate-400 truncate">
+                {currentUser?.role === 'admin' ? 'Admin' : 'Traveler'}
+              </span>
             </div>
           </div>
           <button

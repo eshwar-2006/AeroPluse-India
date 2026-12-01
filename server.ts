@@ -1,5 +1,7 @@
 import express, { Request, Response } from 'express';
 import path from 'path';
+import fs from 'fs';
+import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import { GoogleGenAI } from '@google/genai';
@@ -62,7 +64,34 @@ let priceAlerts: PriceAlert[] = [
   },
 ];
 
-let registeredUsers: UserProfile[] = [
+interface StoredUser extends UserProfile {
+  passwordHash: string;
+}
+
+const DATA_DIR = path.resolve(__dirname, '.data');
+const USERS_FILE = path.join(DATA_DIR, 'users.json');
+
+function hashPassword(password: string): string {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
+  return `${salt}:${derived}`;
+}
+
+function verifyPassword(password: string, storedHash: string): boolean {
+  const [salt, key] = storedHash.split(':');
+  if (!salt || !key) return false;
+  const keyBuf = Buffer.from(key, 'hex');
+  const derivedBuf = crypto.scryptSync(password, salt, 64);
+  if (keyBuf.length !== derivedBuf.length) return false;
+  return crypto.timingSafeEqual(keyBuf, derivedBuf);
+}
+
+function toPublicUser(user: StoredUser): UserProfile {
+  const { passwordHash: _ignored, ...publicUser } = user;
+  return publicUser;
+}
+
+const DEFAULT_USERS: StoredUser[] = [
   {
     id: 'usr-admin',
     email: 'admin@aeropulse.in',
@@ -72,6 +101,7 @@ let registeredUsers: UserProfile[] = [
     whatsappSubscribed: true,
     savedRoutes: ['HYD-DEL', 'DEL-BOM', 'BLR-DEL'],
     createdAt: '2026-01-15',
+    passwordHash: hashPassword('adminPass2026'),
   },
   {
     id: 'user-demo',
@@ -82,8 +112,45 @@ let registeredUsers: UserProfile[] = [
     whatsappSubscribed: true,
     savedRoutes: ['HYD-DEL', 'BOM-GOI'],
     createdAt: '2026-06-20',
+    passwordHash: hashPassword('travelPass2026'),
+  },
+  {
+    id: 'usr-owner',
+    email: 'kathrotheeshwar@gmail.com',
+    name: 'KHATROTH ESHWAR',
+    phoneNumber: '+91 98480 12345',
+    role: 'admin',
+    whatsappSubscribed: true,
+    savedRoutes: ['HYD-DEL', 'DEL-BOM', 'BLR-GOI'],
+    createdAt: '2026-06-20',
+    passwordHash: hashPassword('eshwar2026'),
   },
 ];
+
+function loadRegisteredUsers(): StoredUser[] {
+  try {
+    if (fs.existsSync(USERS_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(USERS_FILE, 'utf-8'));
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
+    }
+  } catch (err) {
+    console.warn('Failed to load users store, using defaults:', err);
+  }
+  return [...DEFAULT_USERS];
+}
+
+function saveRegisteredUsers(users: StoredUser[]): void {
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2), 'utf-8');
+  } catch (err) {
+    console.warn('Failed to persist users store:', err);
+  }
+}
+
+let registeredUsers: StoredUser[] = loadRegisteredUsers();
 
 let ingestionLogs = [
   { id: 'log-1', timestamp: '2026-11-05 04:00:00 IST', source: 'DGCA Tariff Gazette & Airline Feeds', status: 'SUCCESS', recordsIngested: 14820, anomaliesFiltered: 14 },
@@ -897,63 +964,122 @@ app.post('/api/admin/sync-data', (_req: Request, res: Response) => {
 });
 
 // Authentication
-app.post('/api/auth/login', (req: Request, res: Response) => {
-  const { email, password } = req.body;
-  if (!email || !password) {
-    return res.status(400).json({ success: false, message: 'Email and password required' });
+app.post('/api/auth/check-email', (req: Request, res: Response) => {
+  const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+  if (!email) {
+    return res.status(400).json({ success: false, message: 'Email is required' });
   }
+  const existing = registeredUsers.find((u) => u.email.toLowerCase() === email);
+  return res.json({
+    success: true,
+    exists: Boolean(existing),
+    email,
+  });
+});
 
-  const existing = registeredUsers.find((u) => u.email.toLowerCase() === email.toLowerCase());
-  if (existing) {
-    return res.json({
-      success: true,
-      token: `aeropulse-jwt-${existing.id}-${Date.now()}`,
-      user: existing,
+app.post('/api/auth/login', (req: Request, res: Response) => {
+  const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+  const password = typeof req.body?.password === 'string' ? req.body.password : '';
+
+  if (!email || !password) {
+    return res.status(400).json({
+      success: false,
+      code: 'VALIDATION_ERROR',
+      message: 'Email and password are required.',
     });
   }
 
-  // If not found, log in as new demo user
-  const newUser: UserProfile = {
-    id: `usr-${Date.now()}`,
-    email,
-    name: email.split('@')[0],
-    role: email.includes('admin') ? 'admin' : 'user',
-    whatsappSubscribed: false,
-    savedRoutes: ['HYD-DEL'],
-    createdAt: new Date().toISOString().split('T')[0],
-  };
-  registeredUsers.push(newUser);
+  const existing = registeredUsers.find((u) => u.email.toLowerCase() === email);
+  if (!existing) {
+    return res.status(404).json({
+      success: false,
+      exists: false,
+      code: 'ACCOUNT_NOT_FOUND',
+      message: `No account registered for ${email}. Redirecting to Create Account...`,
+    });
+  }
 
-  res.json({
+  if (!verifyPassword(password, existing.passwordHash)) {
+    return res.status(401).json({
+      success: false,
+      exists: true,
+      code: 'INVALID_PASSWORD',
+      message: 'Incorrect password. Please verify your password and try again.',
+    });
+  }
+
+  return res.json({
     success: true,
-    token: `aeropulse-jwt-${newUser.id}-${Date.now()}`,
-    user: newUser,
+    exists: true,
+    token: `aeropulse-jwt-${existing.id}-${Date.now()}`,
+    user: toPublicUser(existing),
+    message: 'Welcome back! Redirecting to AeroPulse Portal...',
   });
 });
 
 app.post('/api/auth/register', (req: Request, res: Response) => {
-  const { name, email, phoneNumber } = req.body;
+  const name = typeof req.body?.name === 'string' ? req.body.name.trim() : '';
+  const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+  const phoneNumber = typeof req.body?.phoneNumber === 'string' ? req.body.phoneNumber.trim() : undefined;
+  const password = typeof req.body?.password === 'string' ? req.body.password : '';
+
   if (!email || !name) {
-    return res.status(400).json({ success: false, message: 'Name and email are required' });
+    return res.status(400).json({
+      success: false,
+      code: 'VALIDATION_ERROR',
+      message: 'Full name and email are required.',
+    });
   }
 
-  const user: UserProfile = {
+  if (!password || password.length < 6) {
+    return res.status(400).json({
+      success: false,
+      code: 'VALIDATION_ERROR',
+      message: 'Password must be at least 6 characters long.',
+    });
+  }
+
+  const existing = registeredUsers.find((u) => u.email.toLowerCase() === email);
+  if (existing) {
+    // If password matches the existing account, sign them in and redirect to portal
+    if (verifyPassword(password, existing.passwordHash)) {
+      return res.json({
+        success: true,
+        alreadyExists: true,
+        token: `aeropulse-jwt-${existing.id}-${Date.now()}`,
+        user: toPublicUser(existing),
+        message: 'Account already exists! Signing you in and redirecting to the portal...',
+      });
+    }
+
+    return res.status(409).json({
+      success: false,
+      alreadyExists: true,
+      code: 'ACCOUNT_EXISTS',
+      message: `An account already exists for ${email}. Redirecting to Sign In...`,
+    });
+  }
+
+  const newUser: StoredUser = {
     id: `usr-${Date.now()}`,
     name,
     email,
-    phoneNumber,
+    phoneNumber: phoneNumber || undefined,
     role: email.includes('admin') ? 'admin' : 'user',
-    whatsappSubscribed: true,
+    whatsappSubscribed: Boolean(phoneNumber),
     savedRoutes: ['HYD-DEL', 'DEL-BOM'],
     createdAt: new Date().toISOString().split('T')[0],
+    passwordHash: hashPassword(password),
   };
-  registeredUsers.push(user);
+  registeredUsers.push(newUser);
+  saveRegisteredUsers(registeredUsers);
 
-  res.json({
+  return res.status(201).json({
     success: true,
-    token: `aeropulse-jwt-${user.id}-${Date.now()}`,
-    user,
-    message: 'Account registered successfully',
+    alreadyExists: false,
+    token: `aeropulse-jwt-${newUser.id}-${Date.now()}`,
+    user: toPublicUser(newUser),
+    message: 'Account created successfully! Redirecting to AeroPulse Portal...',
   });
 });
 

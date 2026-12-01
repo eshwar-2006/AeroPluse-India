@@ -16,6 +16,7 @@ interface TopBarProps {
   onSelectTab: (tab: string) => void;
   currentUser: UserProfile | null;
   onOpenAuth: () => void;
+  onLogout?: () => void;
   onRefreshData?: () => void;
   onToggleMobileSidebar?: () => void;
   onOpenGitHubModal?: () => void;
@@ -26,6 +27,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   onSelectTab,
   currentUser,
   onOpenAuth,
+  onLogout,
   onRefreshData,
   onToggleMobileSidebar,
   onOpenGitHubModal,
@@ -164,7 +166,9 @@ export const TopBar: React.FC<TopBarProps> = ({
                 {currentUser?.name || 'Kathroth Eeshwar'}
               </span>
               <div className="flex items-center gap-1">
-                <span className="text-[10px] text-slate-500 font-medium">Admin</span>
+                <span className="text-[10px] text-slate-500 font-medium">
+                  {currentUser?.role === 'admin' ? 'Admin' : 'Traveler'}
+                </span>
                 <CheckCircle2 className="w-2.5 h-2.5 text-blue-500 fill-blue-50" />
               </div>
             </div>
@@ -185,7 +189,9 @@ export const TopBar: React.FC<TopBarProps> = ({
                 className="w-full text-left px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
               >
                 <span>Account Settings</span>
-                <span className="text-[10px] px-1.5 py-0.5 bg-blue-50 text-blue-600 rounded font-semibold">Admin</span>
+                <span className="text-[10px] px-1.5 py-0.5 bg-blue-50 text-blue-600 rounded font-semibold">
+                  {currentUser?.role === 'admin' ? 'Admin' : 'Member'}
+                </span>
               </button>
               <button
                 onClick={() => {
@@ -208,7 +214,11 @@ export const TopBar: React.FC<TopBarProps> = ({
               <div className="border-t border-slate-100 mt-1 pt-1">
                 <button
                   onClick={() => {
-                    onOpenAuth();
+                    if (onLogout) {
+                      onLogout();
+                    } else {
+                      onOpenAuth();
+                    }
                     setUserMenuOpen(false);
                   }}
                   className="w-full text-left px-4 py-2 text-xs text-red-600 hover:bg-red-50 flex items-center gap-2"

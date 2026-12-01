@@ -14,6 +14,26 @@ import {
   UserProfile,
 } from '../types';
 
+export class ApiError extends Error {
+  status: number;
+  code?: string;
+  exists?: boolean;
+  alreadyExists?: boolean;
+
+  constructor(
+    message: string,
+    status: number,
+    details?: { code?: string; exists?: boolean; alreadyExists?: boolean }
+  ) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    this.code = details?.code;
+    this.exists = details?.exists;
+    this.alreadyExists = details?.alreadyExists;
+  }
+}
+
 async function fetchJson<T>(url: string, options?: RequestInit): Promise<T> {
   const res = await fetch(url, {
     headers: {
@@ -24,7 +44,15 @@ async function fetchJson<T>(url: string, options?: RequestInit): Promise<T> {
   });
   if (!res.ok) {
     const errorBody = await res.json().catch(() => ({}));
-    throw new Error(errorBody.message || `API error: ${res.status} ${res.statusText}`);
+    throw new ApiError(
+      errorBody.message || `API error: ${res.status} ${res.statusText}`,
+      res.status,
+      {
+        code: errorBody.code,
+        exists: errorBody.exists,
+        alreadyExists: errorBody.alreadyExists,
+      }
+    );
   }
   return res.json();
 }
@@ -131,13 +159,18 @@ export const api = {
   triggerDataSync: () => fetchJson<any>('/api/admin/sync-data', { method: 'POST' }),
 
   // Auth
-  login: (credentials: { email: string; password?: string }) =>
-    fetchJson<{ token: string; user: UserProfile }>('/api/auth/login', {
+  checkEmail: (email: string) =>
+    fetchJson<{ success: boolean; exists: boolean; email: string }>('/api/auth/check-email', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    }),
+  login: (credentials: { email: string; password: string }) =>
+    fetchJson<{ success: boolean; exists: boolean; token: string; user: UserProfile; message?: string }>('/api/auth/login', {
       method: 'POST',
       body: JSON.stringify(credentials),
     }),
-  register: (payload: { name: string; email: string; phoneNumber?: string }) =>
-    fetchJson<{ token: string; user: UserProfile; message: string }>('/api/auth/register', {
+  register: (payload: { name: string; email: string; phoneNumber?: string; password: string }) =>
+    fetchJson<{ success: boolean; alreadyExists?: boolean; token: string; user: UserProfile; message: string }>('/api/auth/register', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),

@@ -4,6 +4,7 @@ import { TopBar } from './components/TopBar';
 import { Footer } from './components/Footer';
 import { AIAssistantModal } from './components/AIAssistantModal';
 import { AuthModal } from './components/AuthModal';
+import { AuthPage } from './components/AuthPage';
 import { GitHubModal } from './components/GitHubModal';
 
 // Reference Screens & Core Pages
@@ -42,23 +43,51 @@ import { UserDashboardPage } from './pages/UserDashboardPage';
 import { UserProfile } from './types';
 import { Sparkles, X } from 'lucide-react';
 
+const AUTH_STORAGE_KEY = 'aeropulse_auth_session';
+
+function loadSavedUser(): UserProfile | null {
+  try {
+    const raw = window.localStorage.getItem(AUTH_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed?.user?.email && parsed?.token) {
+      return parsed.user as UserProfile;
+    }
+  } catch {
+    // Ignore corrupted storage
+  }
+  return null;
+}
+
 export function App() {
   const [currentTab, setCurrentTab] = useState<string>('home');
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
-  const [currentUser, setCurrentUser] = useState<UserProfile | null>({
-    id: 'user-demo',
-    email: 'admin@aeropulse.in',
-    name: 'Kathroth Eeshwar',
-    phoneNumber: '+91 98480 12345',
-    role: 'admin',
-    whatsappSubscribed: true,
-    savedRoutes: ['DEL-BOM', 'BLR-GOI', 'HYD-DEL'],
-    createdAt: '2026-06-20',
-  });
+  const [currentUser, setCurrentUser] = useState<UserProfile | null>(loadSavedUser);
 
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isChatModalOpen, setIsChatModalOpen] = useState(false);
   const [isGitHubModalOpen, setIsGitHubModalOpen] = useState(false);
+
+  const handleAuthSuccess = (user: UserProfile, token: string) => {
+    try {
+      window.localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ user, token }));
+    } catch {
+      // Ignore storage quota errors
+    }
+    setCurrentUser(user);
+    setCurrentTab('home');
+    setIsAuthModalOpen(false);
+  };
+
+  const handleLogout = () => {
+    try {
+      window.localStorage.removeItem(AUTH_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    setCurrentUser(null);
+    setCurrentTab('home');
+  };
 
   // Cross-page state transfers
   const [selectedNearbyAirport, setSelectedNearbyAirport] = useState<string>('DEL');
@@ -117,6 +146,10 @@ export function App() {
     setCurrentTab('price-alerts');
   };
 
+  if (!currentUser) {
+    return <AuthPage onAuthSuccess={handleAuthSuccess} />;
+  }
+
   return (
     <div className="min-h-screen flex bg-[#F5F8FC] text-[#172B45] selection:bg-[#2563EB] selection:text-white font-sans antialiased">
       {/* Desktop Persistent Left Sidebar */}
@@ -162,6 +195,7 @@ export function App() {
           onSelectTab={setCurrentTab}
           currentUser={currentUser}
           onOpenAuth={() => setIsAuthModalOpen(true)}
+          onLogout={handleLogout}
           onRefreshData={() => {}}
           onToggleMobileSidebar={() => setIsMobileSidebarOpen(true)}
           onOpenGitHubModal={() => setIsGitHubModalOpen(true)}
@@ -369,10 +403,7 @@ export function App() {
           {currentTab === 'account' && currentUser && (
             <UserDashboardPage
               user={currentUser}
-              onLogout={() => {
-                setCurrentUser(null);
-                setCurrentTab('home');
-              }}
+              onLogout={handleLogout}
               onNavigateTab={setCurrentTab}
             />
           )}
@@ -405,7 +436,7 @@ export function App() {
         <AuthModal
           isOpen={isAuthModalOpen}
           onClose={() => setIsAuthModalOpen(false)}
-          onAuthSuccess={(user) => setCurrentUser(user)}
+          onAuthSuccess={handleAuthSuccess}
         />
 
         <GitHubModal

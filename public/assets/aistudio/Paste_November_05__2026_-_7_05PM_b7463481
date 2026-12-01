@@ -1,0 +1,887 @@
+National Airfare Intelligence & Smart Travel Platform
+"Your Journey. Smarter. Every Mile."
+Act as a senior full-stack software architect, UI/UX designer, React developer, Python backend engineer, database architect, AI/ML engineer, data scientist, aviation technology specialist, cybersecurity engineer and DevOps deployment engineer.
+Your task is to design, develop, test and deploy a complete production-oriented web application named AeroPulse India.
+I want a fully functional, professional aviation and travel intelligence platform that combines all capabilities of my two reference projects with the additional advanced features described in this specification.
+This is not a simple website-building task. Build a complete software product with a unified frontend, backend, database, AI services, analytics engine, authentication, integrations and deployment.
+________________________________________
+1. REFERENCE WEBSITES
+Use these two websites only as references for understanding the original project concepts.
+Website 1 – Airfare Index India:
+https://airfare-index-india-n3xa.onrender.com/
+Website 2 – AeroPulse:
+https://aeropulse-ryr1.onrender.com
+Important instructions:
+•	Study the available functionality and design of both reference websites.
+•	Build a completely fresh and improved application.
+•	Combine their relevant capabilities into one product.
+•	Do not simply clone either website.
+•	Do not create two separate applications.
+•	Do not remove any useful existing capability.
+•	Integrate every module through one navigation system and shared database.
+Final application name:
+AeroPulse India
+Tagline:
+Your Journey. Smarter. Every Mile.
+________________________________________
+2. MAIN PROJECT OBJECTIVE
+Create India's integrated aviation intelligence and travel discovery platform.
+The platform should allow users to:
+1.	Search domestic and international flights.
+2.	Compare airfare across airlines.
+3.	Monitor airfare changes.
+4.	Understand India's national airfare index.
+5.	Analyze historical airfare movements.
+6.	Forecast possible airfare trends using machine learning.
+7.	Monitor flight status.
+8.	Create personalized price alerts.
+9.	Discover airports and routes.
+10.	Explore Indian tourist destinations.
+11.	Discover famous temples.
+12.	Find nearby temple essentials and shops.
+13.	Discover local transportation.
+14.	Interact with an AI travel assistant.
+15.	Receive notifications through WhatsApp.
+16.	View interactive charts, reports and statistical insights.
+The platform must combine aviation technology, data analytics, AI intelligence and travel discovery.
+________________________________________
+3. COMPLETE TECHNOLOGY STACK
+Use this preferred architecture.
+Frontend
+•	React.js
+•	TypeScript
+•	Vite
+•	Tailwind CSS
+•	shadcn/ui
+•	React Router
+•	Axios
+•	TanStack Query
+•	Recharts
+•	Lucide React
+•	Framer Motion
+•	React Leaflet
+•	OpenStreetMap
+Backend
+•	Python
+•	Flask REST API
+•	SQLAlchemy
+•	Flask-Migrate
+•	Flask-JWT-Extended
+•	Pydantic
+•	Gunicorn
+Database
+•	PostgreSQL
+•	Proper relational database architecture
+•	Database migrations
+•	Indexed queries
+•	Secure data storage
+AI and Machine Learning
+•	OpenAI API
+•	Python
+•	Pandas
+•	NumPy
+•	Scikit-learn
+•	Appropriate time-series forecasting models
+•	Statistical analysis libraries
+External Integrations
+•	Authorized aviation and flight-data APIs
+•	OpenStreetMap
+•	WhatsApp Business Cloud API
+•	Email notification service
+•	OpenAI API
+Deployment
+•	GitHub
+•	Render or compatible production hosting
+•	Managed PostgreSQL
+•	Environment variables
+•	Production frontend and backend configuration
+•	Automated deployment where supported
+Use compatible alternatives only if necessary. Do not falsely claim that an integration or technology is configured when it is not.
+________________________________________
+4. PREMIUM UI/UX DESIGN
+Create a premium airline-inspired interface.
+Brand colours
+•	Deep Navy: #071A33
+•	Aviation Blue: #1677D2
+•	White: #FFFFFF
+•	Light Blue: #EAF2FA
+•	Background: #F5F8FC
+•	Primary Text: #172B45
+•	Secondary Text: #64748B
+Design requirements
+•	Premium airline-style homepage.
+•	Modern navigation.
+•	Professional flight search panel.
+•	Beautiful analytical dashboards.
+•	Clean charts and graphs.
+•	Interactive maps.
+•	Elegant typography.
+•	Subtle animations.
+•	Consistent icons.
+•	Professional forms.
+•	Responsive layouts.
+•	Desktop, tablet and mobile compatibility.
+Avoid generic dashboard designs, excessive gradients, random colours, oversized cards and unnecessary animations.
+The website must look like a real aviation technology company.
+________________________________________
+5. MAIN NAVIGATION
+Create the following navigation:
+1.	Home
+2.	Flights
+3.	Airfare Index
+4.	Airfare Analytics
+5.	Flight Status
+6.	Price Alerts
+7.	Explore India
+8.	Local Mobility
+9.	Temple Explorer
+10.	Temple Essentials
+11.	AI Travel Assistant
+12.	My Account
+Also include:
+•	Login / Sign Up
+•	User profile
+•	Saved searches
+•	Notifications
+•	Admin dashboard
+•	Responsive mobile navigation
+________________________________________
+6. HOMEPAGE
+Build a professional homepage containing:
+Hero section
+•	AeroPulse India logo and branding.
+•	Tagline.
+•	Aviation-themed visual background.
+•	Flight search interface.
+•	Explore India button.
+•	View Airfare Index button.
+Flight search
+•	Origin.
+•	Destination.
+•	Departure date.
+•	Return date.
+•	One-way / Round-trip.
+•	Passenger count.
+•	Cabin class.
+•	Search button.
+Popular routes
+Display examples:
+•	Hyderabad – Delhi
+•	Hyderabad – Mumbai
+•	Hyderabad – Bengaluru
+•	Delhi – Mumbai
+•	Bengaluru – Chennai
+•	Mumbai – Goa
+Airfare intelligence preview
+•	Current available index.
+•	Average fare.
+•	Lowest observed fare.
+•	Route comparison.
+•	Historical price movement.
+•	Airline comparison.
+Other homepage sections
+•	Flight status search.
+•	Popular destinations.
+•	Famous temples.
+•	Regional food.
+•	Travel experiences.
+•	AI travel assistant.
+•	Price alert introduction.
+•	Professional footer.
+________________________________________
+7. FLIGHT SEARCH AND AIRLINE COMPARISON
+Build a complete flight-search system.
+Features:
+1.	Domestic flight search.
+2.	International flight search.
+3.	One-way flights.
+4.	Round-trip flights.
+5.	Passenger selection.
+6.	Cabin-class selection.
+7.	Airline information.
+8.	Departure and arrival times.
+9.	Flight duration.
+10.	Number of stops.
+11.	Baggage information where available.
+12.	Airline-wise fare comparison.
+13.	Lowest-price sorting.
+14.	Duration sorting.
+15.	Departure-time sorting.
+16.	Airline filters.
+17.	Stop filters.
+18.	Date filters.
+19.	Route filters.
+20.	Fare details.
+Use legitimate flight-data providers and authorized APIs.
+Display the source and timestamp of each result.
+Never present sample fares as live bookable fares.
+Do not implement ticket booking or payment claims without an authorized booking integration.
+________________________________________
+8. NATIONAL AIRFARE INDEX ENGINE
+This is the most important component of AeroPulse India.
+Build a complete National Airfare Index and analytics engine.
+Main features
+1.	National Airfare Price Index.
+2.	Current airfare index.
+3.	Average airfare calculation.
+4.	Minimum observed airfare.
+5.	Maximum observed airfare.
+6.	Daily price change.
+7.	Weekly price change.
+8.	Monthly price change.
+9.	Yearly price change.
+10.	Price movement percentage.
+11.	Route-wise airfare index.
+12.	Airline-wise airfare index.
+13.	Domestic airfare analysis.
+14.	Date-wise fare analysis.
+15.	Cabin-class analysis.
+16.	Historical price comparison.
+17.	Price trend indicators.
+18.	Fare volatility analysis.
+Index calculation
+Implement a transparent statistical index calculation system.
+Include:
+•	Base-period selection.
+•	Base index normalization.
+•	Laspeyres Price Index calculation.
+•	Weighted average airfare calculation.
+•	Passenger-weighted fare calculation where reliable passenger data exists.
+•	Route-level weighting.
+•	Airline-level aggregation.
+•	Month-on-month comparison.
+•	Year-on-year comparison.
+•	Price inflation measurement.
+•	Index rebasing.
+•	Missing-data handling.
+•	Outlier handling.
+•	Methodology documentation.
+Use:
+Laspeyres Price Index:
+LPI = [Σ(Pt × Q0) / Σ(P0 × Q0)] × 100
+Where:
+•	Pt = Current-period airfare.
+•	P0 = Base-period airfare.
+•	Q0 = Base-period quantity or weight.
+Use actual documented weights where available. Never invent passenger weights or market shares.
+Filters
+•	Origin airport.
+•	Destination airport.
+•	Airline.
+•	Date range.
+•	Travel class.
+•	Route category.
+Dashboard visualizations
+•	National airfare index graph.
+•	Average fare graph.
+•	Airline comparison.
+•	Route comparison.
+•	Daily price movement.
+•	Monthly price movement.
+•	Yearly price movement.
+•	Price inflation graph.
+•	Fare volatility graph.
+•	Route-wise heatmap.
+Use Recharts.
+Store historical observations in PostgreSQL.
+Clearly identify whether information is live, cached, historical, estimated or sample data.
+________________________________________
+9. ADVANCED AIRFARE INTELLIGENCE
+Implement the following advanced analytical features.
+1.	Automated airfare monitoring.
+2.	Airline market comparison.
+3.	Route-wise fare comparison.
+4.	Airport-wise fare analysis.
+5.	City-to-city price comparison.
+6.	Popular flight corridor monitoring.
+7.	Route-wise price trends.
+8.	Price surge detection.
+9.	Fare anomaly detection.
+10.	Price volatility analysis.
+11.	Advance booking analysis.
+12.	Best booking-window insights.
+13.	Seasonal airfare analysis.
+14.	Weekday versus weekend fare analysis.
+15.	Holiday-period fare analysis.
+16.	Airline pricing behaviour analysis.
+17.	Fare inflation monitoring.
+18.	Lowest observed fare tracking.
+19.	Highest observed fare tracking.
+20.	Price movement notifications.
+All analytical results must be based on actual observations or clearly identified estimates.
+________________________________________
+10. AI AND MACHINE LEARNING PRICE PREDICTION
+Build a separate AI-powered airfare prediction module.
+Features:
+•	Historical airfare analysis.
+•	Time-series forecasting.
+•	Future airfare trend estimation.
+•	Route-specific price prediction.
+•	Airline-specific price analysis.
+•	Seasonal trend identification.
+•	Price volatility forecasting.
+•	Anomaly detection.
+•	Fare movement classification.
+•	Best booking-period insights.
+•	Prediction confidence indicators.
+•	Model evaluation.
+•	Prediction history.
+•	Model retraining support.
+Use appropriate models such as:
+•	Linear Regression.
+•	Random Forest.
+•	Gradient Boosting.
+•	Time-series forecasting models.
+Choose models according to the available data.
+Show:
+•	Historical prices.
+•	Forecast prices.
+•	Forecast period.
+•	Confidence or uncertainty range.
+•	Model information.
+•	Last training date.
+•	Data source.
+Clearly label forecasts as predictions, not guaranteed future fares.
+If insufficient data is available, explain the limitation instead of manufacturing predictions.
+________________________________________
+11. FLIGHT STATUS AND TRACKING
+Create a flight status module.
+Features:
+•	Search by flight number.
+•	Airline name.
+•	Departure airport.
+•	Arrival airport.
+•	Scheduled departure.
+•	Estimated departure.
+•	Actual departure.
+•	Scheduled arrival.
+•	Estimated arrival.
+•	Actual arrival.
+•	Flight status.
+•	Delay information.
+•	Terminal.
+•	Gate.
+•	Flight date.
+•	Last-updated time.
+Integrate authorized aviation APIs.
+Never fabricate live flight information.
+________________________________________
+12. AI TRAVEL ASSISTANT
+Create an intelligent chatbot named AeroPulse AI.
+Use the OpenAI API through the secure backend.
+The assistant must help with:
+•	Flight search guidance.
+•	Fare comparisons.
+•	Airfare index explanations.
+•	Price trend explanations.
+•	Travel planning.
+•	Destination recommendations.
+•	Airport information.
+•	Temple discovery.
+•	Local transport suggestions.
+•	Regional food.
+•	Travel itineraries.
+•	Frequently asked questions.
+Interface requirements:
+•	Floating chatbot.
+•	Modern conversation window.
+•	Conversation history.
+•	Loading indicators.
+•	Suggested questions.
+•	Error handling.
+•	Mobile compatibility.
+•	Context-aware responses.
+Connect the chatbot to available application data.
+It must not invent flight availability, live prices, temple timings or transport information.
+________________________________________
+13. WHATSAPP BUSINESS INTEGRATION
+Integrate WhatsApp Business Cloud API.
+Features:
+•	WhatsApp account verification.
+•	Welcome messages.
+•	Flight notifications.
+•	Price alerts.
+•	Travel reminders.
+•	AI chatbot interaction.
+•	Notification preferences.
+•	Unsubscribe option.
+•	Message status tracking.
+•	Incoming message processing.
+•	Outgoing message service.
+•	Webhook verification.
+•	Error logging.
+Environment variables:
+•	WHATSAPP_ACCESS_TOKEN
+•	WHATSAPP_PHONE_NUMBER_ID
+•	WHATSAPP_VERIFY_TOKEN
+•	WHATSAPP_APP_SECRET
+Follow WhatsApp messaging policies and consent requirements.
+Never expose API credentials in frontend code.
+If credentials are missing, provide a working integration framework with a clear configuration status.
+________________________________________
+14. PRICE ALERT SYSTEM
+Build a complete price alert service.
+Features:
+•	Select origin.
+•	Select destination.
+•	Select travel date.
+•	Set target airfare.
+•	Enable and disable alerts.
+•	Delete alerts.
+•	View alert history.
+•	Email notifications.
+•	WhatsApp notifications.
+•	Notification preferences.
+•	Periodic fare checking.
+Only send alerts when supported by genuine fare observations.
+________________________________________
+15. FLIGHT AND AIRPORT DATA COLLECTION
+Build an automated aviation data collection system.
+Features:
+1.	Multiple authorized data-source integration.
+2.	Scheduled data collection.
+3.	Data ingestion.
+4.	Data validation.
+5.	Data cleaning.
+6.	Duplicate removal.
+7.	Missing-data handling.
+8.	Outlier identification.
+9.	Historical storage.
+10.	Automated data refresh.
+11.	Data quality monitoring.
+12.	Source tracking.
+13.	Data freshness monitoring.
+14.	Collection error logging.
+Store the source, collection time and relevant metadata for each observation.
+Do not scrape restricted services or bypass API access controls.
+________________________________________
+16. EXPLORE INDIA
+Create an India travel discovery module.
+Categories:
+•	Tourist destinations.
+•	Historical places.
+•	Regional food.
+•	Local specialities.
+•	Handicrafts.
+•	Cultural experiences.
+•	Festivals.
+•	Weekend destinations.
+•	Hidden gems.
+Filters:
+•	State.
+•	City.
+•	Category.
+•	Budget.
+•	Travel preference.
+Each destination should have:
+•	Name.
+•	Description.
+•	Images.
+•	Location.
+•	Map.
+•	Travel information.
+•	Estimated visit duration where supported.
+•	Nearby attractions.
+________________________________________
+17. LOCAL MOBILITY
+Create a local mobility discovery system.
+Features:
+•	Airport taxis.
+•	Cab services.
+•	Local transport.
+•	Ride-hailing services.
+•	Uber information.
+•	Rapido information.
+•	Pickup location.
+•	Drop-off location.
+•	Distance estimation.
+•	Journey duration estimation.
+•	Map integration.
+•	Official provider links.
+Do not claim real-time availability or direct booking unless the relevant provider API supports it.
+________________________________________
+18. TEMPLE EXPLORER
+Create a dedicated Indian temple discovery platform.
+Include:
+•	Temple search.
+•	State-wise search.
+•	City-wise search.
+•	Temple descriptions.
+•	Historical information.
+•	Location.
+•	Verified timings.
+•	Visitor guidelines.
+•	Images.
+•	Nearby attractions.
+•	Directions.
+•	Nearby accommodation.
+•	Transport information.
+Initial temple examples:
+•	Yadadri Temple.
+•	Tirumala Tirupati.
+•	Srisailam Temple.
+•	Chilkur Balaji Temple.
+•	Birla Mandir Hyderabad.
+•	Vemulawada Rajanna Temple.
+Provide verified information and source references.
+________________________________________
+19. TEMPLE ESSENTIALS AND NEARBY SHOPS
+Create a temple essentials discovery module.
+Features:
+•	Nearby shops.
+•	Pooja materials.
+•	Flowers.
+•	Prasadam information.
+•	Religious accessories.
+•	Offerings.
+•	Local stores.
+•	Store locations.
+•	Contact information.
+•	Opening hours.
+•	Nearby services.
+Use legitimate places data and map sources.
+Never invent store inventories or product availability.
+________________________________________
+20. USER AUTHENTICATION AND PERSONAL DASHBOARD
+Implement secure authentication.
+Features:
+•	Registration.
+•	Login.
+•	Logout.
+•	Password hashing.
+•	JWT or secure sessions.
+•	Profile management.
+•	Saved routes.
+•	Saved searches.
+•	Price alerts.
+•	Notification settings.
+•	WhatsApp subscription settings.
+•	Chat history.
+•	Saved destinations.
+•	Account settings.
+Create a personalized dashboard showing relevant information.
+Protect all authenticated routes.
+________________________________________
+21. ADMIN DASHBOARD
+Create a separate admin-only dashboard.
+Features:
+•	User management.
+•	Role management.
+•	Flight-data source status.
+•	API connection status.
+•	WhatsApp integration status.
+•	OpenAI integration status.
+•	Price alert management.
+•	Destination management.
+•	Temple management.
+•	Temple shop management.
+•	Data import.
+•	Data management.
+•	Error logs.
+•	System health.
+•	Database status.
+•	Data freshness.
+•	Scheduled jobs monitoring.
+•	Analytics management.
+Use proper role-based access control.
+Never expose admin access to ordinary users.
+________________________________________
+22. REPORTING AND EXPORT SYSTEM
+Create a professional reporting module.
+Features:
+•	National airfare index reports.
+•	Daily reports.
+•	Weekly reports.
+•	Monthly reports.
+•	Yearly reports.
+•	Airline-wise reports.
+•	Route-wise reports.
+•	Price inflation reports.
+•	Historical comparison reports.
+•	Forecast reports.
+•	Data source reports.
+•	Data quality reports.
+Export options:
+•	CSV.
+•	Excel.
+•	PDF.
+Include report generation dates, methodology, data sources and relevant disclaimers.
+________________________________________
+23. DATABASE ARCHITECTURE
+Use PostgreSQL.
+Create properly structured tables:
+•	users
+•	roles
+•	airports
+•	airlines
+•	flight_routes
+•	flight_searches
+•	flight_offers
+•	airfare_observations
+•	airfare_indices
+•	index_weights
+•	flight_status
+•	price_alerts
+•	notifications
+•	chat_sessions
+•	chat_messages
+•	whatsapp_subscriptions
+•	mobility_providers
+•	temples
+•	temple_stores
+•	destinations
+•	saved_places
+•	user_preferences
+•	api_integrations
+•	prediction_results
+•	prediction_models
+•	data_sources
+•	data_collection_logs
+•	system_logs
+Requirements:
+•	Primary keys.
+•	Foreign keys.
+•	Relationships.
+•	Unique constraints.
+•	Database indexes.
+•	Timestamps.
+•	Validation.
+•	Secure access.
+•	Database migrations.
+________________________________________
+24. BACKEND API ARCHITECTURE
+Organize APIs into logical modules.
+Suggested routes:
+/api/auth
+/api/users
+/api/airports
+/api/airlines
+/api/flights
+/api/airfare
+/api/airfare-index
+/api/airfare-analytics
+/api/predictions
+/api/flight-status
+/api/price-alerts
+/api/chat
+/api/whatsapp
+/api/mobility
+/api/temples
+/api/temple-stores
+/api/destinations
+/api/reports
+/api/admin
+/api/data-sources
+/api/health
+Implement:
+•	JSON responses.
+•	Input validation.
+•	Error handling.
+•	Authentication middleware.
+•	Authorization.
+•	Rate limiting.
+•	Secure API credentials.
+•	Logging.
+•	API documentation.
+________________________________________
+25. SECURITY
+Implement:
+•	Password hashing.
+•	Secure authentication.
+•	Role-based authorization.
+•	Input validation.
+•	CORS configuration.
+•	Rate limiting.
+•	Protection against common web vulnerabilities.
+•	Secure environment variables.
+•	Webhook validation.
+•	No exposed API keys.
+•	No hardcoded passwords.
+•	No public exposure of sensitive information.
+Create a .env.example file.
+Never commit actual credentials.
+________________________________________
+26. TESTING AND QUALITY ASSURANCE
+Test the entire application before deployment.
+Test:
+1.	Registration and login.
+2.	User authentication.
+3.	Flight search.
+4.	Flight filtering.
+5.	Fare comparison.
+6.	Airfare index calculation.
+7.	Historical analytics.
+8.	Statistical calculations.
+9.	Machine learning predictions.
+10.	Price alerts.
+11.	AI chatbot.
+12.	WhatsApp webhooks.
+13.	Destination search.
+14.	Temple search.
+15.	Temple shop discovery.
+16.	Mobility discovery.
+17.	Admin access.
+18.	Database operations.
+19.	CSV export.
+20.	Excel export.
+21.	PDF export.
+22.	Mobile responsiveness.
+23.	API error handling.
+24.	Navigation links.
+25.	Security and authorization.
+Fix all critical errors.
+Remove nonfunctional buttons.
+Do not declare completion merely because the homepage renders.
+________________________________________
+27. DEPLOYMENT AND HOSTING
+This is a mandatory part of the task.
+I do not want only source code or local development instructions.
+I want the complete application deployed and accessible through a public URL.
+Deployment requirements
+1.	Create the complete project.
+2.	Configure the frontend.
+3.	Configure the backend.
+4.	Configure PostgreSQL.
+5.	Configure environment variables.
+6.	Run database migrations.
+7.	Configure production API connections.
+8.	Build the frontend.
+9.	Deploy the backend.
+10.	Deploy the frontend.
+11.	Configure frontend-backend communication.
+12.	Configure CORS.
+13.	Configure health checks.
+14.	Verify production database connectivity.
+15.	Test the live application.
+16.	Fix deployment errors.
+17.	Verify all main routes.
+18.	Confirm that the public website loads successfully.
+Use Render or another compatible hosting platform.
+If frontend and backend need separate hosting services, deploy them separately but connect them as one unified product.
+Public URL requirement
+After deployment, provide:
+•	Actual live frontend URL.
+•	Backend API URL.
+•	API health-check URL.
+•	GitHub repository URL, if created.
+•	Database deployment status.
+•	Deployment status.
+•	Instructions for accessing the application.
+Use a professional project URL or custom domain if supported.
+Do not provide a fake URL, temporary preview link or invented deployment confirmation.
+If credentials, hosting permissions or external integrations require my involvement, clearly identify exactly what I need to configure.
+Do not stop at deployment instructions. Complete every deployment action supported by your environment.
+________________________________________
+28. ADDITIONAL PROFESSIONAL REQUIREMENTS
+The application must also include:
+•	Global search where useful.
+•	Search history.
+•	Reusable components.
+•	Pagination.
+•	Loading skeletons.
+•	Empty states.
+•	Error messages.
+•	Form validation.
+•	Notification center.
+•	Responsive tables.
+•	Accessible interface.
+•	SEO-friendly page metadata.
+•	Privacy policy.
+•	Terms and conditions.
+•	About page.
+•	Contact page.
+•	Data-source documentation.
+•	Methodology page.
+•	System status page.
+Make the platform scalable and easy to maintain.
+________________________________________
+29. IMPLEMENTATION WORKFLOW
+Follow this development sequence.
+Phase 1 – Architecture
+Establish project structure, application architecture, database schema and integration strategy.
+Phase 2 – Backend
+Build database models, authentication, APIs, analytics engine and core services.
+Phase 3 – Frontend
+Build the premium interface, homepage, navigation and every functional module.
+Phase 4 – Intelligence
+Implement airfare index calculations, statistical analysis, anomaly detection and machine learning forecasting.
+Phase 5 – Integrations
+Connect flight APIs, OpenAI, WhatsApp, maps and notification services.
+Phase 6 – User and Admin
+Implement user dashboards, profile management and admin controls.
+Phase 7 – Testing
+Test all features, APIs, database operations, responsiveness and security.
+Phase 8 – Deployment
+Deploy the complete application, configure production services and verify the live website.
+Do not stop after any individual phase. Continue until all supported tasks are complete.
+________________________________________
+30. FINAL ACCEPTANCE CHECKLIST
+Before declaring the project complete, verify the following.
+•	One unified AeroPulse India application.
+•	Professional airline-inspired interface.
+•	Working homepage.
+•	Working flight search.
+•	Domestic and international search architecture.
+•	Airline fare comparison.
+•	National airfare index.
+•	Laspeyres index calculation.
+•	Weighted fare analysis.
+•	Historical price analytics.
+•	Route-wise analytics.
+•	Airline-wise analytics.
+•	Fare inflation analysis.
+•	Price surge detection.
+•	Anomaly detection.
+•	AI price prediction.
+•	Flight status.
+•	Price alerts.
+•	AeroPulse AI chatbot.
+•	WhatsApp integration.
+•	Explore India.
+•	Local mobility.
+•	Temple explorer.
+•	Temple essentials.
+•	User authentication.
+•	Personalized dashboard.
+•	Admin dashboard.
+•	PostgreSQL database.
+•	Backend APIs.
+•	CSV, Excel and PDF exports.
+•	Security implementation.
+•	Responsive mobile design.
+•	Testing completed.
+•	Production deployment completed.
+•	Actual working public URL provided.
+If any item is incomplete, identify it clearly instead of marking it completed.
+________________________________________
+31. FINAL DELIVERABLES
+At the end, provide a professional implementation report containing:
+1.	Project overview.
+2.	Implemented features.
+3.	All 12+ major modules.
+4.	Frontend technology.
+5.	Backend technology.
+6.	Database architecture.
+7.	API integrations completed.
+8.	Integrations requiring credentials.
+9.	AI and machine learning implementation.
+10.	Security implementation.
+11.	Testing results.
+12.	Environment variables required.
+13.	Deployment architecture.
+14.	Known limitations.
+15.	Pending work.
+16.	GitHub repository URL.
+17.	Actual live website URL.
+18.	Backend health-check URL.
+FINAL INSTRUCTION
+Build AEROPULSE INDIA – Your Journey. Smarter. Every Mile.
+I expect a complete, professional, working aviation intelligence and travel discovery platform.
+I want all the specified modules integrated into one application, with real functionality, reliable data handling, a professional design, secure architecture and successful production deployment.
+Do not give me only a plan.
+Do not give me only a homepage.
+Do not give me only a UI prototype.
+Do not leave important modules as disconnected demo pages.
+Do not fabricate data, integrations, testing results or deployment URLs.
+BUILD → INTEGRATE → TEST → FIX → DEPLOY → VERIFY → PROVIDE THE LIVE URL.
+The final goal is to deliver a real, accessible AeroPulse India website that I can open, use and demonstrate as a complete project.

@@ -1,0 +1,6 @@
+{
+  "name": "AeroPulse India",
+  "description": "National Airfare Intelligence & Smart Travel Platform. Real-time airfare index, predictive pricing, flight status, temple discovery, and multimodal travel intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
